@@ -1,0 +1,17 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+/* create tags*/
+
+img, picture, svg{
+    max-width: 100%;
+    display: block;
+}

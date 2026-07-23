@@ -58,11 +58,11 @@
     #features {
         padding: 3rem 1.5rem;
     }
-    features h2 {
+    #features h2 {
         text-align: center;
         margin-bottom: 2rem;
     }
-    .features container {
+    .features-container {
         display: grid;
         grid-template-columns: 1fr/* singlw column for mobile view */;
         gap: 1.5rem;
@@ -96,8 +96,8 @@
     /* Desktop Design */
     @media (min-width: 768px) {
         nav {
-            flex-direction: row;
-            justify-content: space-between;
+            flex-direction: row-reverse;
+            /* justify-content: space-between; */
         }
        ul {
         display: flex;
