@@ -107,35 +107,35 @@ $recentActivities = $pdo->query('SELECT a.action, a.entity, a.created_at, u.full
         </form>
 
         <div class="row g-4 mb-4">
-            <div class="col-md-3"><div class="card border-primary h-100"><div class="card-body"><div class="text-muted">Medications</div><h3><?php echo $totalMedications; ?></h3></div></div></div>
-            <div class="col-md-3"><div class="card border-warning h-100"><div class="card-body"><div class="text-muted">Low Stock</div><h3><?php echo $totalLowStock; ?></h3></div></div></div>
-            <div class="col-md-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted">Patients</div><h3><?php echo $totalPatients; ?></h3></div></div></div>
-            <div class="col-md-3"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">All-time Sales</div><h3><?php echo formatCurrency((float) $totalSales); ?></h3></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-primary h-100"><div class="card-body"><div class="text-muted">Medications</div><h3><?php echo $totalMedications; ?></h3></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-warning h-100"><div class="card-body"><div class="text-muted">Low Stock</div><h3><?php echo $totalLowStock; ?></h3></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted">Patients</div><h3><?php echo $totalPatients; ?></h3></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">All-time Sales</div><h3><?php echo formatCurrency((float) $totalSales); ?></h3></div></div></div>
         </div>
         <div class="row g-4 mb-4">
-            <div class="col-md-3"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">Estimated profit (selected range)</div><h4><?php echo $selectedRangeProfit['profit'] === null ? 'Missing cost data' : formatCurrency($selectedRangeProfit['profit']); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-danger h-100"><div class="card-body"><div class="text-muted">Operating expenses</div><h4><?php echo formatCurrency($periodExpenses); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-warning h-100"><div class="text-muted">Supplier receipts</div><h4><?php echo formatCurrency($periodPurchases); ?></h4></div></div>
-            <div class="col-md-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted">Inventory cost valuation</div><h4><?php echo formatCurrency($inventoryCost); ?></h4></div></div></div>
-        </div>
-
-        <div class="row g-4 mb-4">
-            <div class="col-md-4"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">Today's profit</div><h4><?php echo $dailyProfit['profit'] === null ? 'Missing cost data' : formatCurrency($dailyProfit['profit']); ?></h4></div></div></div>
-            <div class="col-md-4"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">This month's profit</div><h4><?php echo $monthlyProfit['profit'] === null ? 'Missing cost data' : formatCurrency($monthlyProfit['profit']); ?></h4></div></div></div>
-            <div class="col-md-4"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">This year's profit</div><h4><?php echo $yearlyProfit['profit'] === null ? 'Missing cost data' : formatCurrency($yearlyProfit['profit']); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">Estimated profit (selected range)</div><h4><?php echo $selectedRangeProfit['profit'] === null ? 'Missing cost data' : formatCurrency($selectedRangeProfit['profit']); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-danger h-100"><div class="card-body"><div class="text-muted">Operating expenses</div><h4><?php echo formatCurrency($periodExpenses); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-warning h-100"><div class="card-body"><div class="text-muted">Supplier receipts</div><h4><?php echo formatCurrency($periodPurchases); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted">Inventory cost valuation</div><h4><?php echo formatCurrency($inventoryCost); ?></h4></div></div></div>
         </div>
 
         <div class="row g-4 mb-4">
-            <div class="col-md-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">Today</div><h4><?php echo formatCurrency((float) $todaySales); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">This month</div><h4><?php echo formatCurrency((float) $monthlySales); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">Transactions (selected range)</div><h4><?php echo $transactionCount; ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">Inventory value</div><h4><?php echo formatCurrency((float) $inventoryValue); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-4"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">Today's profit</div><h4><?php echo $dailyProfit['profit'] === null ? 'Missing cost data' : formatCurrency($dailyProfit['profit']); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-4"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">This month's profit</div><h4><?php echo $monthlyProfit['profit'] === null ? 'Missing cost data' : formatCurrency($monthlyProfit['profit']); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-4"><div class="card border-success h-100"><div class="card-body"><div class="text-muted">This year's profit</div><h4><?php echo $yearlyProfit['profit'] === null ? 'Missing cost data' : formatCurrency($yearlyProfit['profit']); ?></h4></div></div></div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">Today</div><h4><?php echo formatCurrency((float) $todaySales); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">This month</div><h4><?php echo formatCurrency((float) $monthlySales); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">Transactions (selected range)</div><h4><?php echo $transactionCount; ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">Inventory value</div><h4><?php echo formatCurrency((float) $inventoryValue); ?></h4></div></div></div>
         </div>
         <div class="row g-4 mb-4">
-            <div class="col-md-3"><div class="card border-primary h-100"><div class="card-body"><div class="text-muted">Selected range sales</div><h4><?php echo formatCurrency((float) $periodSales['revenue']); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">This week</div><h4><?php echo formatCurrency($weeklySales); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">This year</div><h4><?php echo formatCurrency($yearlySales); ?></h4></div></div></div>
-            <div class="col-md-3"><div class="card border-danger h-100"><div class="card-body"><div class="text-muted">Out of stock</div><h4><?php echo $totalOutOfStock; ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-primary h-100"><div class="card-body"><div class="text-muted">Selected range sales</div><h4><?php echo formatCurrency((float) $periodSales['revenue']); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">This week</div><h4><?php echo formatCurrency($weeklySales); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted">This year</div><h4><?php echo formatCurrency($yearlySales); ?></h4></div></div></div>
+            <div class="col-12 col-sm-6 col-xl-3"><div class="card border-danger h-100"><div class="card-body"><div class="text-muted">Out of stock</div><h4><?php echo $totalOutOfStock; ?></h4></div></div></div>
         </div>
         <div class="card mb-4">
             <div class="card-header bg-white"><strong>Sales by day</strong> <span class="text-muted small">(<?php echo htmlspecialchars($startDate . ' to ' . $endDate, ENT_QUOTES, 'UTF-8'); ?>)</span></div>

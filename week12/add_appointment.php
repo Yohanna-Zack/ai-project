@@ -119,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <textarea name="notes" class="form-control" rows="3"></textarea>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-success">Schedule</button>
+                        <button type="submit" class="btn btn-success">Submit</button>
                         <a href="appointments.php" class="btn btn-outline-secondary">Back</a>
                     </div>
                 </form>

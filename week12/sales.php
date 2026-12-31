@@ -482,7 +482,12 @@ $canCreditSale = ($_SESSION['role'] ?? '') === 'admin' || in_array('credit_sales
             `;
 
             row.querySelector('.payment-amount').addEventListener('input', updateSummary);
-            row.querySelector('.payment-method').addEventListener('change', updateSummary);
+            row.querySelector('.payment-method').addEventListener('change', (event) => {
+                if (event.target.value === 'wallet') {
+                    document.getElementById('use_wallet').checked = true;
+                }
+                updateSummary();
+            });
             row.querySelector('.remove-payment-button').addEventListener('click', () => {
                 if (document.querySelectorAll('.payment-row').length > 1) {
                     row.remove();
@@ -619,8 +624,17 @@ $canCreditSale = ($_SESSION['role'] ?? '') === 'admin' || in_array('credit_sales
 
             const grandTotal = Number(document.getElementById('summary-grand-total').textContent.replace(/[^0-9.-]+/g, '')) || 0;
             const allowCredit = document.getElementById('allow_credit_sale').checked;
+            const useWallet = document.getElementById('use_wallet').checked;
+            const walletSelected = Array.from(document.querySelectorAll('.payment-method'))
+                .some((method) => method.value === 'wallet');
 
-            if (totalPaid < grandTotal && !allowCredit) {
+            if (useWallet !== walletSelected) {
+                event.preventDefault();
+                alert('Select an appropriate Payment Method.');
+                return;
+            }
+
+            if (totalPaid < grandTotal && !allowCredit && !walletSelected) {
                 event.preventDefault();
                 alert('Payment is insufficient. Either add more payment or enable credit sale.');
             }

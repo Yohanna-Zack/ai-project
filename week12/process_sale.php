@@ -75,6 +75,7 @@ if ($allowCreditSale && ($_SESSION['role'] ?? '') !== 'admin'
 $useWallet = !empty($_POST['use_wallet']);
 
 $paymentEntries = [];
+$walletSelected = false;
 foreach ((array) ($_POST['payments'] ?? []) as $payment) {
     if (!is_array($payment)) {
         redirectSaleError('Invalid payment details.');
@@ -87,14 +88,16 @@ foreach ((array) ($_POST['payments'] ?? []) as $payment) {
         || !is_numeric($amountInput) || !is_finite((float) $amountInput) || (float) $amountInput > 99999999.99) {
         redirectSaleError('Enter a valid payment method and amount.');
     }
+    $walletSelected = $walletSelected || $method === 'wallet';
     $amountCents = (int) round((float) $amountInput * 100);
     if ($amountCents > 0) {
         $paymentEntries[] = ['method' => $method, 'amount_cents' => $amountCents];
     }
 }
-if ($customerId === null && ($useWallet || array_reduce($paymentEntries, function ($usesWallet, $payment) {
-    return $usesWallet || $payment['method'] === 'wallet';
-}, false))) {
+if ($useWallet !== $walletSelected) {
+    redirectSaleError('Select an appropriate Payment Method.');
+}
+if ($customerId === null && ($useWallet || $walletSelected)) {
     redirectSaleError('A customer must be selected for wallet payments.');
 }
 
@@ -172,14 +175,14 @@ try {
             $walletPaymentCents += $payment['amount_cents'];
         }
     }
-    if ($customerId !== null && ($useWallet || $walletPaymentCents > 0)) {
+    if ($customerId !== null && ($useWallet || $walletSelected || $walletPaymentCents > 0)) {
         $walletStmt = $pdo->prepare('SELECT id, balance FROM customer_wallets WHERE patient_id = :patient_id AND status = "active" LIMIT 1 FOR UPDATE');
         $walletStmt->execute([':patient_id' => $customerId]);
         $wallet = $walletStmt->fetch();
         if (!$wallet) {
             throw new RuntimeException('No active wallet exists for the selected customer.');
         }
-        if ($useWallet && $walletPaymentCents === 0) {
+        if (($useWallet || $walletSelected) && $walletPaymentCents === 0) {
             $nonWalletTotal = array_sum(array_map(function ($payment) {
                 return $payment['method'] === 'wallet' ? 0 : $payment['amount_cents'];
             }, $paymentEntries));
