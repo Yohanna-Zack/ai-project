@@ -1,0 +1,3 @@
+[2026-11-20 12:02:41] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-20 12:02:41] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-20 12:02:41] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.

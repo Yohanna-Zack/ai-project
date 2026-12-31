@@ -1,0 +1,27 @@
+[2026-11-19 15:41:14] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 15:41:14] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 15:41:14] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 15:41:24] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 15:41:24] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 15:41:24] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 15:42:40] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 15:42:40] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 15:42:40] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 16:48:40] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 16:48:41] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 16:48:41] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 16:53:20] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 16:53:20] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 16:53:20] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 16:53:24] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 16:53:24] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 16:53:24] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 16:53:24] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 16:53:24] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 16:53:24] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 16:53:25] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 16:53:25] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 16:53:25] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.
+[2026-11-19 16:53:41] [IP: ::1] [LOGIN] Staff user logged into the School Clinic Portal.
+[2026-11-19 16:53:41] [IP: ::1] [PATIENT_REGISTRATION] A new patient was registered successfully.
+[2026-11-19 16:53:41] [IP: ::1] [PRESCRIPTION] A prescription was recorded successfully.

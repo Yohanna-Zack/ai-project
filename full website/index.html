@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--import Google Icon font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!--font awesome icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    
+    <!--compiled and minified CSS-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <title>FASHION HUB</title>
+
+    <!--style-->
+    <style>
+        :root {
+            --dark: #121212;
+            --dark-soft: #1d1d1d;
+            --light: #f8f4f1;
+            --paper: #ffffff;
+            --muted: #636363;
+            --line: rgba(18, 18, 18, 0.12);
+            --accent: #c39a74;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)), url(img/main.jpg) center center/cover no-repeat;
+            min-height: 750px;
+            position: relative;
+        }
+
+        .nav-wrapper {
+            background: rgba(17, 17, 17, 0.30);
+            backdrop-filter: blur(4px);
+            box-shadow: none;
+        }
+
+        .brand-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.22rem;
+            color: #fff;
+        }
+
+        nav ul a {
+            color: #fff;
+            letter-spacing: 0.12rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .hero-content {
+            padding-top: 11rem;
+            padding-bottom: 5rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.7rem, 5vw, 5rem);
+            font-weight: 800;
+            letter-spacing: 0.08rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            line-height: 1.05;
+        }
+
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.08rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-large {
+            border-radius: 999px;
+            background: var(--accent);
+            color: #111;
+            box-shadow: none;
+            font-weight: 700;
+            letter-spacing: 0.08rem;
+            padding: 0 2.4rem;
+        }
+
+        .btn-large:hover {
+            background: #b3835b;
+        }
+
+        .collection-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .collection-card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08);
+        }
+
+        .collection-image {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(17, 17, 17, 0.12);
+        }
+
+        .collection-text {
+            padding: 2rem 1.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 0.18rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .collection-text h2,
+        .collection-text h3,
+        .contact-panel h3,
+        .page-footer h4,
+        .page-footer h5,
+        .tabs-content h4 {
+            margin-top: 0;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .collection-text p,
+        .info-panel p,
+        .page-footer p,
+        .page-footer li,
+        .contact-panel p {
+            color: var(--muted);
+        }
+
+        .story-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+            font-weight: 700;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+        }
+
+        .story-link:hover {
+            color: var(--accent);
+        }
+
+        .parallax-container {
+            height: 420px;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tabs {
+            background: transparent;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 1rem;
+        }
+
+        .tabs .indicator {
+            background-color: var(--dark);
+            height: 3px;
+        }
+
+        .tabs .tab a {
+            color: var(--dark);
+            font-weight: 700;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+        }
+
+        .tabs .tab a.active,
+        .tabs .tab a:hover {
+            color: var(--dark);
+            background: transparent;
+        }
+
+        .info-panel {
+            padding: 2rem 2rem 0 0;
+        }
+
+        .contact-panel {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 22px;
+            color: #fff;
+        }
+
+        .contact-panel h3,
+        .contact-panel p,
+        .contact-panel label,
+        .contact-panel .input-field label,
+        .contact-panel .helper-text,
+        .contact-panel .select-wrapper input.select-dropdown {
+            color: #fff;
+        }
+
+        .form-card {
+            border-radius: 22px;
+            padding: 2rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 28px rgba(17, 17, 17, 0.05);
+        }
+
+        .input-field input,
+        .input-field textarea {
+            border-bottom: 1px solid rgba(17, 17, 17, 0.3) !important;
+            box-shadow: none !important;
+        }
+
+        .input-field input:focus,
+        .input-field textarea:focus {
+            border-bottom: 1px solid var(--dark) !important;
+            box-shadow: 0 1px 0 0 var(--dark) !important;
+        }
+
+        .input-field label {
+            color: var(--muted);
+        }
+
+        .checkbox-group {
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-group label span {
+            color: var(--dark);
+        }
+
+        .submit-btn {
+            background: var(--dark);
+            border-radius: 999px;
+            letter-spacing: 0.1rem;
+            font-weight: 700;
+        }
+
+        .submit-btn:hover {
+            background: #000;
+        }
+
+        .page-footer {
+            background: var(--dark-soft);
+            color: #fff;
+            padding-top: 3rem;
+        }
+
+        .page-footer h4,
+        .page-footer h5,
+        .page-footer p,
+        .page-footer a,
+        .page-footer li {
+            color: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.2rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        @media screen and (max-width: 650px) {
+            header {
+                min-height: 560px;
+            }
+
+            .hero-content {
+                padding-top: 8rem;
+            }
+
+            .collection-image {
+                height: 300px;
+            }
+
+            .collection-row {
+                display: block;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <header>
+        <nav class="nav-wrapper transparent">
+            <div class="container">
+                <a href="#" class="brand-logo">o.O LOVE</a>
+
+                <a href="#" class="sidenav-trigger" data-target="mobile"><i class="material-icons">menu</i></a>
+
+                <ul class="right hide-on-med-and-down">
+                    <li><a href="#">HOME</a></li>
+                    <li><a href="#">COLLECTIONS</a></li>
+                    <li><a href="#">SHOP</a></li>
+                    <li><a href="#">CONTACT</a></li>
+                </ul>
+
+                <ul class="sidenav grey darken-4 center" id="mobile">
+                    <h3 class="white-text center">FASHION HUB</h3>
+                    <li><a href="#" class="white-text">HOME</a></li>
+                    <li><a href="#" class="white-text">COLLECTIONS</a></li>
+                    <li><a href="#" class="white-text">SHOP</a></li>
+                    <li><a href="#" class="white-text">CONTACT</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col s12 m8 l7">
+                    <h1>Modern style for everyday confidence.</h1>
+                    <p>Curated silhouettes, elevated essentials, and a refined collection designed for bold personalities and effortless living.</p>
+                    <a href="#collections" class="btn btn-large waves-effect waves-light">Shop the look</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="collections" class="container section">
+        <div class="row collection-row">
+            <div class="col s12 m6">
+                <img src="img/pic2.jpg" alt="Collection 1" class="responsive-img collection-image materialboxed">
+            </div>
+            <div class="col s12 m6">
+                <div class="collection-text">
+                    <span class="section-tag">Featured</span>
+                    <h2>Collection 1</h2>
+                    <p>Statement pieces designed to bring confidence and polish to your everyday wardrobe with clean cuts and premium textures.</p>
+                    <a href="#" class="story-link">Explore now <i class="material-icons">arrow_forward</i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row collection-row">
+            <div class="col s12 m6 push-m6">
+                <img src="img/pic3.jpg" alt="Collection 2" class="responsive-img collection-image materialboxed">
+            </div>
+            <div class="col s12 m6 pull-m6">
+                <div class="collection-text">
+                    <span class="section-tag">New arrival</span>
+                    <h2>Collection 2</h2>
+                    <p>Layered essentials and contemporary tailoring that balance comfort, structure, and a modern refined finish.</p>
+                    <a href="#" class="story-link">Discover more <i class="material-icons">arrow_forward</i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row collection-row">
+            <div class="col s12 m6">
+                <img src="img/pic7.jpg" alt="Collection 3" class="responsive-img collection-image materialboxed">
+            </div>
+            <div class="col s12 m6">
+                <div class="collection-text">
+                    <span class="section-tag">Signature</span>
+                    <h2>Collection 3</h2>
+                    <p>Minimal design meets expressive detailing, offering elevated fashion with a relaxed, timeless feel.</p>
+                    <a href="#" class="story-link">View details <i class="material-icons">arrow_forward</i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12 m8 offset-m2">
+                <div class="collection-card">
+                    <img src="img/pict_shirt1.jpg" alt="Collection 4" class="responsive-img collection-image materialboxed">
+                    <div class="collection-text center-align">
+                        <span class="section-tag">Best seller</span>
+                        <h2>Collection 4</h2>
+                        <p>Crafted for standout moments, this collection brings together refined color, elegant tailoring, and statement silhouettes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-container">
+        <div class="parallax">
+            <img src="img/pic6.jpg" alt="Creative fashion showcase" class="responsive-img">
+        </div>
+    </div>
+
+    <section class="container section">
+        <div class="row">
+            <div class="col s12 l6 info-panel">
+                <h4>New trends info</h4>
+                <p>Our collections celebrate premium craftsmanship, everyday ease, and a distinct fashion point of view.</p>
+                <p>From polished essentials to statement layers, each piece is curated to feel confident, wearable, and elevated.</p>
+                <p>We focus on modern silhouettes, soft textures, and timeless details that keep your wardrobe fresh throughout the season.</p>
+            </div>
+            <div class="col s12 l6">
+                <ul class="tabs">
+                    <li class="tab col s6"><a href="#dg" class="active">Design details</a></li>
+                    <li class="tab col s6"><a href="#fs">Fashion details</a></li>
+                </ul>
+                <div id="dg" class="col s12 tabs-content">
+                    <h4>New design</h4>
+                    <p>Refined shapes, tailored lines, and a balance between softness and confidence create a modern visual identity.</p>
+                    <p>Every look is crafted to feel effortless while remaining polished and distinctive from every angle.</p>
+                </div>
+                <div id="fs" class="col s12 tabs-content">
+                    <h4>New fashion</h4>
+                    <p>Clean layering, flexible styling, and premium fabrics let each collection transition beautifully from day to night.</p>
+                    <p>Our newest direction embraces versatility, statement textures, and an elevated sense of comfort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-container">
+        <div class="parallax">
+            <img src="img/pic_tshirt2.jpg" alt="Fashion styling image" class="responsive-img">
+        </div>
+    </div>
+
+    <div class="container section">
+        <div class="row">
+            <div class="col s12 l5">
+                <div class="contact-panel">
+                    <h3>Get in touch</h3>
+                    <p>We would love to hear from you about styling, collaborations, and personalized wardrobe recommendations.</p>
+                    <p>Our team is ready to help craft looks that match your lifestyle and aesthetic.</p>
+                    <p><strong>Email:</strong> hello@o-o-love.com</p>
+                    <p><strong>Phone:</strong> +2348050338706</p>
+                </div>
+            </div>
+            <div class="col s12 l7">
+                <form class="form-card" action="#" method="post">
+                    <h4>Leave a message</h4>
+                    <div class="input-field">
+                        <input type="text" id="name" name="name" class="validate">
+                        <label for="name">Name</label>
+                    </div>
+                    <div class="input-field">
+                        <input type="email" id="email" name="email" class="validate">
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="input-field">
+                        <input type="text" id="subject" name="subject" class="validate">
+                        <label for="subject">Subject</label>
+                    </div>
+                    <div class="input-field">
+                        <textarea id="message" name="message" class="materialize-textarea"></textarea>
+                        <label for="message">Message</label>
+                    </div>
+                    <div class="input-field">
+                        <i class="material-icons prefix">today</i>
+                        <input type="text" id="date" name="date" class="datepicker">
+                        <label for="date">Choose your date</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <p>Skills required</p>
+                        <p>
+                            <label>
+                                <input type="checkbox" name="skill" value="designing">
+                                <span>Designing</span>
+                            </label>
+                        </p>
+                        <p>
+                            <label>
+                                <input type="checkbox" name="skill" value="modeling">
+                                <span>Modeling</span>
+                            </label>
+                        </p>
+                        <p>
+                            <label>
+                                <input type="checkbox" name="skill" value="hairstyling">
+                                <span>Hair styling</span>
+                            </label>
+                        </p>
+                    </div>
+                    <button type="submit" class="btn submit-btn waves-effect waves-light">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 l5">
+                    <h5>About us</h5>
+                    <p>We create elevated everyday fashion with emphasis on quality, comfort, and a confident visual identity.</p>
+                    <p>Our brand blends minimal luxury with modern energy, helping customers feel stylish in every setting.</p>
+                </div>
+                <div class="col s12 l3">
+                    <h5>Explore</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col s12 l4">
+                    <h5>Connect us</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row footer-bottom">
+                <div class="col s12 l6">
+                    <p>© 2026 o.O LOVE. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--Compiled and minified jquery-->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!--Compiled and minified JavaScript-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('.sidenav').sidenav();
+            $('.parallax').parallax();
+            $('.materialboxed').materialbox();
+            $('.tabs').tabs();
+            $('.datepicker').datepicker();
+        });
+    </script>
+</body>
+</html>
